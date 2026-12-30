@@ -56,7 +56,7 @@ h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; let
 }
 
 .pause, .concept { position: absolute; z-index: 2; bottom: 14px; font-size: 12px; }
-.concept { left: 20px; }
+.concept { left: 12px; padding: 8px 12px; border-radius: 30px; background: #fffc; }
 .pause {
   right: 16px; padding: 8px 16px; border: 0; border-radius: 30px;
   background: #fffc; font: inherit; font-size: 12px; cursor: pointer;

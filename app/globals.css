@@ -80,7 +80,14 @@ h2 { margin-bottom: 36px; color: var(--blue); font-size: clamp(30px, 4vw, 46px);
 .cakes img { display: block; width: 100%; height: auto; }
 .cakes h2 { margin: 8px 0 4px; color: inherit; font-size: 17px; }
 
+.popular { max-width: 1000px; margin: 0 auto; padding: 24px 56px 96px; }
+.popular ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; text-align: center; }
+.popular img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.popular h3 { margin: 14px 0 4px; font-size: 19px; }
+
 @media (max-width: 700px) {
+  .popular { padding: 8px 16px 64px; }
+  .popular ul { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
   .category { padding: 16px 16px 56px; }
   .cakes { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
   .occasions { padding: 56px 16px; }

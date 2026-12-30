@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Occasions from "@/components/Occasions";
+import PopularCakes from "@/components/PopularCakes";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       </div>
       <main>
         <Occasions />
+        <PopularCakes />
       </main>
     </>
   );

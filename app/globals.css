@@ -1,49 +1,86 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { color: #2a1a17; font-weight: 500; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #1765b5; outline-offset: 3px; }
+
+.screen { position: relative; min-height: 100svh; overflow: hidden; }
+
+/* Header sits on top of the hero so they share one background */
+.header {
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: flex; align-items: center; gap: 40px; padding: 20px 56px; font-size: 15px;
+}
+.logo img { display: block; width: auto; height: 38px; filter: brightness(0.65) saturate(1.6); }
+.desktop-nav, .actions { display: flex; align-items: center; gap: 28px; }
+.actions { margin-left: auto; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.dropdown { position: relative; }
+.panel {
+  position: absolute; top: calc(100% + 12px); display: grid; min-width: 210px; padding: 8px;
+  background: #fff; border-radius: 16px; box-shadow: 0 12px 32px #0002;
+}
+.panel a { padding: 12px 14px; }
+.mobile-menu { display: none; position: relative; }
+.mobile-menu summary { padding: 8px 4px 8px 12px; font-size: 22px; }
+.mobile-menu .panel { right: 0; }
+
+.hero {
+  position: relative; height: 100svh; min-height: 560px; overflow: hidden;
+  transition: background-color 0.9s;
+}
+.copy { position: absolute; z-index: 2; left: 56px; top: 42%; }
+h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; letter-spacing: -0.03em; }
+.button {
+  display: inline-block; margin-top: 30px; padding: 17px 36px;
+  background: #2a1a17; color: #fff; border-radius: 50px; font-weight: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* --w sizes the cake. It is rotated -45deg and runs off the bottom right. */
+.cake {
+  --w: clamp(340px, min(42vw, 68svh), 720px);
+  position: absolute; width: var(--w); aspect-ratio: 2 / 3;
+  left: calc(100% - var(--w) * 1.06); top: calc(100% - var(--w) * 1.35);
+  transform: rotate(30deg); transform-origin: 110% 115%; opacity: 0;
+  filter: drop-shadow(-8px 18px 22px #0004); pointer-events: none;
+}
+.cake img { object-fit: contain; object-position: bottom; }
+.cake.is-active {
+  transform: rotate(-45deg); transform-origin: center; opacity: 1;
+  transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.5s;
+}
+.cake.is-leaving {
+  transform: rotate(-110deg) translateY(30%);
+  transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.6s;
+}
+
+.pause, .concept { position: absolute; z-index: 2; bottom: 14px; font-size: 12px; }
+.concept { left: 20px; }
+.pause {
+  right: 16px; padding: 8px 16px; border: 0; border-radius: 30px;
+  background: #fffc; font: inherit; font-size: 12px; cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .header { padding: 14px 20px; }
+  .logo img { height: 30px; }
+  .desktop-nav, .desktop-only { display: none; }
+  .mobile-menu { display: block; }
+  .actions { gap: 8px; }
+
+  .copy { left: 20px; right: 20px; top: 84px; text-align: center; }
+  h1 { max-width: none; font-size: clamp(42px, 13vw, 60px); }
+  .button { margin-top: 20px; }
+
+  /* Bigger cake, so it fills the space under the button */
+  .cake {
+    --w: min(124vw, 64svh);
+    left: calc(68% - var(--w) / 2); top: calc(100% - var(--w) * 1.02);
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .hero, .cake { transition: none !important; }
+  .pause { display: none; }
 }

@@ -1,3 +1,4 @@
+import CustomOrder from "@/components/CustomOrder";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Occasions from "@/components/Occasions";
@@ -13,6 +14,7 @@ export default function Home() {
       <main>
         <Occasions />
         <PopularCakes />
+        <CustomOrder />
       </main>
     </>
   );

@@ -17,7 +17,8 @@ Unofficial homepage redesign of [cakesandcream.ng](https://cakesandcream.ng/). N
 ## Still to do
 
 - Real cakes for the category pages (`lib/categories.ts`)
-- Custom order enquiry, ordering and delivery steps, footer
+- Confirm the business WhatsApp number (`components/CustomOrder.tsx`)
+- Ordering and delivery steps, footer
 - Links for Order options, Search, Account, Cart, Express, Desserts
 
 ## Change log
@@ -26,6 +27,7 @@ Newest first. Add an entry with every change.
 
 ### 30 December 2026
 
+- Added the custom order form, which opens WhatsApp with the enquiry filled in. The "Custom order" menu link goes to it.
 - Popular cakes: new photos, roomier card layout, and a "See all cakes" button leading to a new `/cakes` page.
 - Added "Popular cakes" with three cakes, and this change log.
 - Added a page per occasion at `/cakes/[category]`; tiles and the Cakes menu link to them.

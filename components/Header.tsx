@@ -12,7 +12,11 @@ const occasions = [
   { name: "Butter cream", href: "#" },
   { name: "Cupcakes", href: "#" },
 ];
-const links = ["Express", "Desserts", "Custom order"];
+const links = [
+  { name: "Express", href: "#" },
+  { name: "Desserts", href: "#" },
+  { name: "Custom order", href: "/#custom-order" },
+];
 
 // Links point to "#" until those pages exist.
 export default function Header() {
@@ -50,7 +54,7 @@ export default function Header() {
             {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
           </div>
         </details>
-        {links.map((item) => <a key={item} href="#">{item}</a>)}
+        {links.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
       </nav>
 
       <div className="actions">
@@ -61,9 +65,14 @@ export default function Header() {
           <summary aria-label="Menu">☰</summary>
           <nav className="panel" aria-label="Mobile">
             {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
-            {[...links, "Search", "Account"].map((item) => (
-              <a key={item} href="#">{item}</a>
+            {links.map((item) => (
+              // Close the menu, because this link can stay on the same page.
+              <Link key={item.name} href={item.href}
+                onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}>
+                {item.name}
+              </Link>
             ))}
+            {["Search", "Account"].map((item) => <a key={item} href="#">{item}</a>)}
           </nav>
         </details>
       </div>

@@ -93,6 +93,20 @@ h2 { margin-bottom: 36px; color: var(--blue); font-size: clamp(30px, 4vw, 46px);
 .popular h3 { margin: 32px 0 4px; font-size: 24px; }
 .popular .button { margin-top: 48px; }
 
+.custom { max-width: 720px; margin: 0 auto; padding: 24px 20px 96px; text-align: center; }
+.custom h2 { margin-bottom: 8px; }
+.custom form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; text-align: left; }
+.custom label { display: grid; align-content: start; gap: 6px; font-weight: 700; }
+.custom input, .custom select, .custom textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 16px; color: inherit;
+  background: #f4f3ef; border: 1px solid #8a847a; border-radius: 10px;
+}
+.custom [aria-invalid="true"] { border-color: #b3261e; }
+.error { color: #b3261e; font-size: 14px; font-weight: 500; }
+.wide { grid-column: 1 / -1; }
+.custom button { margin-top: 0; border: 0; font-family: inherit; cursor: pointer; }
+@media (max-width: 600px) { .custom form { grid-template-columns: 1fr; } }
+
 .group { margin-top: 48px; }
 .group > h2 { font-size: 28px; }
 

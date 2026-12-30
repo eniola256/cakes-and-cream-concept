@@ -1,8 +1,10 @@
+:root { --blue: #368de8; }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body { color: #2a1a17; font-weight: 500; }
+body { background: #fff; color: #2a1a17; font-weight: 500; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 3px solid #1765b5; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .screen { position: relative; min-height: 100svh; overflow: hidden; }
 
@@ -28,13 +30,12 @@ summary::-webkit-details-marker { display: none; }
 
 .hero {
   position: relative; height: 100svh; min-height: 560px; overflow: hidden;
-  transition: background-color 0.9s;
 }
 .copy { position: absolute; z-index: 2; left: 56px; top: 42%; }
-h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; letter-spacing: -0.03em; }
+h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; letter-spacing: -0.03em; color: var(--blue); }
 .button {
   display: inline-block; margin-top: 30px; padding: 17px 36px;
-  background: #2a1a17; color: #fff; border-radius: 50px; font-weight: 700;
+  background: var(--blue); color: #fff; border-radius: 50px; font-size: 19px; font-weight: 700;
 }
 
 /* --w sizes the cake. It is rotated -45deg and runs off the bottom right. */
@@ -73,14 +74,14 @@ h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; let
   h1 { max-width: none; font-size: clamp(42px, 13vw, 60px); }
   .button { margin-top: 20px; }
 
-  /* Bigger cake, so it fills the space under the button */
+  /* Smaller cake, still running off the bottom right */
   .cake {
-    --w: min(124vw, 64svh);
-    left: calc(68% - var(--w) / 2); top: calc(100% - var(--w) * 1.02);
+    --w: min(92vw, 48svh);
+    left: calc(70% - var(--w) / 2); top: calc(100% - var(--w) * 1.22);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero, .cake { transition: none !important; }
+  .cake { transition: none !important; }
   .pause { display: none; }
 }

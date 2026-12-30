@@ -7,13 +7,13 @@ import wedding from "@/assets/wedding.webp";
 import engagement from "@/assets/engagement.webp";
 
 const cakes = [
-  { name: "Birthday", image: birthday, color: "#f9e1dc" },
-  { name: "Wedding", image: wedding, color: "#dce5ee" },
-  { name: "Engagement", image: engagement, color: "#efe0d0" },
+  { name: "Birthday", image: birthday },
+  { name: "Wedding", image: wedding },
+  { name: "Engagement", image: engagement },
 ];
 
 export default function Hero() {
-  // One piece of state drives the cake and the background colour.
+  // One piece of state drives which cake is showing.
   const [{ active, previous }, setSlide] = useState({ active: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
 
@@ -28,7 +28,7 @@ export default function Hero() {
   }, [paused]);
 
   return (
-    <section className="hero" style={{ backgroundColor: cakes[active].color }}>
+    <section className="hero">
       <div className="copy">
         <h1>Cake for every occasion.</h1>
         <a href="#" className="button">Order a cake</a>

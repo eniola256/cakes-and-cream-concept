@@ -31,7 +31,7 @@ export default function Hero() {
     <section className="hero">
       <div className="copy">
         <h1>Cake for every occasion.</h1>
-        <a href="#" className="button">Order a cake</a>
+        <a href="#occasions" className="button">Order a cake</a>
       </div>
 
       {cakes.map((cake, i) => (

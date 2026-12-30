@@ -63,7 +63,19 @@ h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; let
   background: #fffc; font: inherit; font-size: 12px; cursor: pointer;
 }
 
+html { scroll-behavior: smooth; }
+
+.occasions { max-width: 1280px; margin: 0 auto; padding: 80px 56px; }
+h2 { margin-bottom: 36px; color: var(--blue); font-size: clamp(30px, 4vw, 46px); line-height: 1.15; text-align: center; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; }
+.tile { display: block; text-align: center; font-size: 19px; font-weight: 700; }
+.tile img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
+.tile:hover img, .tile:focus-visible img { transform: translateY(-8px); }
+
 @media (max-width: 700px) {
+  .occasions { padding: 56px 16px; }
+  .tiles { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
+  .tile { font-size: 17px; }
   .header { padding: 14px 20px; }
   .logo img { height: 30px; }
   .desktop-nav, .desktop-only { display: none; }
@@ -82,6 +94,7 @@ h1 { max-width: 7.5em; font-size: clamp(44px, 6vw, 90px); line-height: 1.02; let
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cake { transition: none !important; }
+  html { scroll-behavior: auto; }
+  .cake, .tile img { transition: none !important; }
   .pause { display: none; }
 }

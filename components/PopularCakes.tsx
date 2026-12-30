@@ -1,13 +1,14 @@
 import Image from "next/image";
-import chocolate from "@/assets/popular-chocolate-delight.webp";
-import ombre from "@/assets/popular-brown-ombre.webp";
-import roses from "@/assets/popular-roses-garden.webp";
+import Link from "next/link";
+import birthday from "@/assets/popular-birthday.webp";
+import engagement from "@/assets/popular-engagement.webp";
+import wedding from "@/assets/popular-wedding.webp";
 
-// Names, starting prices and photos as shown on cakesandcream.ng on 29 Dec 2026.
+// Sample cakes: names are descriptive and there are no prices until we have real ones.
 const cakes = [
-  { name: "Chocolate Delight", price: 49400, image: chocolate },
-  { name: "Brown Ombre", price: 36000, image: ombre },
-  { name: "Roses Garden", price: 18700, image: roses },
+  { tag: "Birthday", name: "Black & Gold Birthday", image: birthday },
+  { tag: "Engagement", name: "Coral Bead Traditional", image: engagement },
+  { tag: "Wedding", name: "White Rose Wedding", image: wedding },
 ];
 
 export default function PopularCakes() {
@@ -17,12 +18,16 @@ export default function PopularCakes() {
       <ul>
         {cakes.map((cake) => (
           <li key={cake.name}>
-            <Image src={cake.image} alt={`${cake.name} cake`} sizes="(max-width: 700px) 340px, 33vw" />
+            <span className="tag">{cake.tag}</span>
+            <div className="shot">
+              <Image src={cake.image} alt={`${cake.name} cake`} fill sizes="(max-width: 900px) 90vw, 33vw" />
+            </div>
             <h3>{cake.name}</h3>
-            <p>From ₦{cake.price.toLocaleString("en-NG")}</p>
+            <p>Price on request</p>
           </li>
         ))}
       </ul>
+      <Link href="/cakes" className="button">See all cakes</Link>
     </section>
   );
 }

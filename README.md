@@ -10,7 +10,8 @@ Unofficial homepage redesign of [cakesandcream.ng](https://cakesandcream.ng/). N
 ## Images
 
 - Hero and occasion tiles: AI-generated (ChatGPT).
-- Popular cakes and logo: taken from a screen recording of cakesandcream.ng. They belong to the business.
+- Popular cakes: sample photos of other bakers' work, for the concept only. Replace before publishing.
+- Logo: from a screen recording of cakesandcream.ng. It belongs to the business.
 - Category pages: placeholders, with no real prices yet.
 
 ## Still to do
@@ -25,6 +26,7 @@ Newest first. Add an entry with every change.
 
 ### 30 December 2026
 
+- Popular cakes: new photos, roomier card layout, and a "See all cakes" button leading to a new `/cakes` page.
 - Added "Popular cakes" with three cakes, and this change log.
 - Added a page per occasion at `/cakes/[category]`; tiles and the Cakes menu link to them.
 - New heading: "Whatever you're celebrating, we've got you covered."

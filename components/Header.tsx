@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import logo from "@/assets/logo.png";
+import { categories } from "@/lib/categories";
 
-const occasions = ["Birthdays", "Children", "Weddings", "Engagements", "Butter cream", "Cupcakes"];
+// Only categories with a page get a real link for now.
+const occasions = [
+  ...categories.map(({ slug, name }) => ({ name, href: `/cakes/${slug}` })),
+  { name: "Butter cream", href: "#" },
+  { name: "Cupcakes", href: "#" },
+];
 const links = ["Express", "Desserts", "Custom order"];
 
 // Links point to "#" until those pages exist.
@@ -32,15 +39,15 @@ export default function Header() {
 
   return (
     <header className="header" ref={header}>
-      <a href="#" className="logo">
+      <Link href="/" className="logo">
         <Image src={logo} alt="Cakes and Cream" loading="eager" />
-      </a>
+      </Link>
 
       <nav className="desktop-nav" aria-label="Main">
         <details className="dropdown">
           <summary>Cakes ▾</summary>
           <div className="panel">
-            {occasions.map((item) => <a key={item} href="#">{item}</a>)}
+            {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
           </div>
         </details>
         {links.map((item) => <a key={item} href="#">{item}</a>)}
@@ -53,7 +60,8 @@ export default function Header() {
         <details className="mobile-menu">
           <summary aria-label="Menu">☰</summary>
           <nav className="panel" aria-label="Mobile">
-            {[...occasions, ...links, "Search", "Account"].map((item) => (
+            {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
+            {[...links, "Search", "Account"].map((item) => (
               <a key={item} href="#">{item}</a>
             ))}
           </nav>

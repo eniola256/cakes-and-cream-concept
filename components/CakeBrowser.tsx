@@ -32,31 +32,46 @@ export default function CakeBrowser() {
   }
   const clearAll = () => window.history.replaceState(null, "", "/cakes");
 
+  // Occasion and Budget are always in view. The rest sit behind "More filters".
+  const selects = filters.filter((filter) => filter.key !== "ready");
+  const primary = selects.slice(0, 2);
+  const extras = selects.slice(2);
+  const readyOnly = params.get("ready") === "1";
+  const hiddenCount = chosen.filter(({ filter }) => extras.includes(filter)).length;
+
+  // The filter's name is the empty choice, so there is no separate label above.
+  const renderSelect = (filter: (typeof filters)[number]) => {
+    const value = params.get(filter.key) ?? "";
+    return (
+      <select key={filter.key} className="control" aria-label={filter.label} value={value}
+        onChange={(e) => setFilter(filter.key, e.target.value)}>
+        <option value="">{filter.label}</option>
+        {filter.options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
+      </select>
+    );
+  };
+
   return (
     <>
-      <div className={`filters ${showMore ? "show-more" : ""}`}>
-        {filters.map((filter, i) => {
-          const value = params.get(filter.key) ?? "";
-          const extra = i > 1 ? "extra" : "";
-          return filter.key === "ready" ? (
-            <label key={filter.key} className={`check ${extra}`}>
-              <input type="checkbox" checked={value === "1"}
-                onChange={(e) => setFilter("ready", e.target.checked ? "1" : "")} />
-              {filter.label}
-            </label>
-          ) : (
-            <label key={filter.key} className={extra}>
-              {filter.label}
-              <select value={value} onChange={(e) => setFilter(filter.key, e.target.value)}>
-                <option value="">Any</option>
-                {filter.options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
-              </select>
-            </label>
-          );
-        })}
-        <button type="button" className="more" aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
-          {showMore ? "Fewer filters" : "More filters"}
-        </button>
+      <div className="filters">
+        <div className="bar">
+          {primary.map(renderSelect)}
+          <button type="button" className="control toggle" aria-pressed={readyOnly}
+            onClick={() => setFilter("ready", readyOnly ? "" : "1")}>
+            Ready today
+          </button>
+          <button type="button" className="control more" aria-expanded={showMore} aria-controls="more-filters"
+            onClick={() => setShowMore(!showMore)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9m4 0h3M4 17h3m4 0h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" />
+            </svg>
+            {showMore ? "Fewer filters" : "More filters"}
+            {hiddenCount > 0 && <span className="badge" aria-label={`${hiddenCount} applied`}>{hiddenCount}</span>}
+          </button>
+        </div>
+        <div className="bar" id="more-filters" hidden={!showMore}>
+          {extras.map(renderSelect)}
+        </div>
       </div>
 
       <div className="chips">

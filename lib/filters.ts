@@ -19,7 +19,7 @@ export const filters = [
     },
   },
   {
-    key: "for", label: "For",
+    key: "for", label: "Kids or adults",
     options: [["adults", "Adults"], ["kids", "Kids"]],
     match: (cake: Cake, value: string) => cake.audience === value,
   },

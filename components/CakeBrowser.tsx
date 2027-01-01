@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { cakes } from "@/lib/cakes";
-import { filters } from "@/lib/filters";
+import { filters, matchesSearch } from "@/lib/filters";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export default function CakeBrowser() {
@@ -18,7 +18,9 @@ export default function CakeBrowser() {
     const option = filter.options.find(([v]) => v === value);
     return option ? [{ filter, value: option[0], label: option[1] }] : [];
   });
+  const query = params.get("q")?.trim() ?? "";
   const results = cakes.filter((cake) =>
+    matchesSearch(cake, query) &&
     chosen.every(({ filter, value }) => filter.match(cake, value)),
   );
 
@@ -59,18 +61,23 @@ export default function CakeBrowser() {
 
       <div className="chips">
         <p role="status">{results.length} {results.length === 1 ? "cake" : "cakes"}</p>
+        {query && (
+          <button type="button" onClick={() => setFilter("q", "")} aria-label={`Remove search: ${query}`}>
+            “{query}” ✕
+          </button>
+        )}
         {chosen.map(({ filter, label }) => (
           <button key={filter.key} type="button" onClick={() => setFilter(filter.key, "")}
             aria-label={`Remove filter: ${label}`}>
             {label} ✕
           </button>
         ))}
-        {chosen.length > 0 && <button type="button" className="clear" onClick={clearAll}>Clear all</button>}
+        {(query || chosen.length > 0) && <button type="button" className="clear" onClick={clearAll}>Clear all</button>}
       </div>
 
       {results.length === 0 ? (
         <div className="empty">
-          <p>No cakes match all of those.</p>
+          <p>No cakes match that.</p>
           <button type="button" className="button" onClick={clearAll}>Clear filters</button>
           <Link href="/#custom-order"><u>Request a custom cake</u></Link>
         </div>

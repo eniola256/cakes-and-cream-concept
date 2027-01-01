@@ -27,6 +27,22 @@ summary::-webkit-details-marker { display: none; }
 .actions { gap: 8px; }
 .icon-link { display: grid; place-items: center; width: 44px; height: 44px; }
 .icon-link svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-link { flex: none; border: 0; background: none; color: inherit; cursor: pointer; }
+/* Search: the icon stays put while the field grows out to the left of the other icons */
+.desktop-nav { white-space: nowrap; }
+.actions { min-width: 0; }
+.search {
+  display: flex; align-items: center; width: 44px; min-width: 44px; overflow: hidden;
+  border: 1px solid transparent; border-radius: 999px; transition: width 0.35s ease, border-color 0.35s;
+}
+.search.open { width: min(360px, 100vw - 140px); border-color: #8a817c; background: #fff; }
+.search:focus-within { border-color: var(--blue); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; color: inherit; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search .icon-link { height: 42px; }
+.search:not(.open) :is(input, .dismiss) { visibility: hidden; }
+/* On tablets the nav steps aside, or the field would be squeezed shut */
+@media (max-width: 1000px) { .header:has(.search.open) .desktop-nav { visibility: hidden; width: 0; } }
 .mobile-menu { display: none; position: relative; }
 .mobile-menu summary { padding: 8px 4px 8px 12px; font-size: 22px; }
 .mobile-menu .panel { right: 0; }
@@ -124,6 +140,8 @@ h2 { margin-bottom: 36px; color: var(--blue); font-size: clamp(30px, 4vw, 46px);
   .desktop-nav { display: none; }
   .actions { gap: 0; }
   .mobile-menu { display: block; }
+  /* Make room on small screens while searching */
+  .header:has(.search.open) :is(a.icon-link, .mobile-menu) { display: none; }
   .actions { gap: 8px; }
 
   .copy { left: 20px; right: 20px; top: 84px; text-align: center; }
@@ -139,7 +157,7 @@ h2 { margin-bottom: 36px; color: var(--blue); font-size: clamp(30px, 4vw, 46px);
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cake, .tile img { transition: none !important; }
+  .cake, .tile img, .search { transition: none !important; }
   .pause { display: none; }
 }
 

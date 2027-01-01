@@ -40,3 +40,10 @@ export const filters = [
     match: (cake: Cake) => cake.ready,
   },
 ];
+
+// Every word typed must appear in the cake's details. "weddings" also finds "wedding".
+export function matchesSearch(cake: Cake, query: string) {
+  const details = `${cake.name} ${cake.occasion} ${cake.audience} ${cake.finish}`.toLowerCase();
+  return query.toLowerCase().split(/\s+/).filter(Boolean)
+    .every((word) => details.includes(word) || details.includes(word.replace(/s$/, "")));
+}

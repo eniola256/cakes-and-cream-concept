@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import logo from "@/assets/logo.png";
+import SearchBar from "./SearchBar";
 
 const occasions = [
   { name: "All cakes", href: "/cakes" },
@@ -25,10 +26,6 @@ const links = [
 
 // Inline SVGs, so no icon library is needed.
 const actions = [
-  {
-    name: "Search",
-    icon: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
-  },
   {
     name: "Account",
     icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" /></>,
@@ -79,6 +76,7 @@ export default function Header() {
       </nav>
 
       <div className="actions">
+        <SearchBar />
         {actions.map((action) => (
           <a key={action.name} href="#" className="icon-link" aria-label={action.name} title={action.name}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{action.icon}</svg>

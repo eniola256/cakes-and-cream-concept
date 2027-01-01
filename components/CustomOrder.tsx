@@ -1,10 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-
-// Left empty so WhatsApp asks who to send to. Add the business number
-// (country code, no "+" or spaces) once they confirm it takes orders there.
-const WHATSAPP_NUMBER = "";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export default function CustomOrder() {
   const [errors, setErrors] = useState<{ phone?: string; date?: string }>({});
@@ -33,7 +30,7 @@ export default function CustomOrder() {
       `Cake idea: ${value("idea")}`,
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = whatsappLink(message);
     setLink(url);
     window.open(url, "_blank", "noopener,noreferrer");
   }

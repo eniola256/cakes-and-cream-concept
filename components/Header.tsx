@@ -4,16 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import logo from "@/assets/logo.png";
-import { categories } from "@/lib/categories";
 
-// Only categories with a page get a real link for now.
 const occasions = [
-  ...categories.map(({ slug, name }) => ({ name, href: `/cakes/${slug}` })),
-  { name: "Butter cream", href: "#" },
-  { name: "Cupcakes", href: "#" },
+  { name: "All cakes", href: "/cakes" },
+  { name: "Birthdays", href: "/cakes?occasion=birthday" },
+  { name: "Children", href: "/cakes?for=kids" },
+  { name: "Weddings", href: "/cakes?occasion=wedding" },
+  { name: "Engagements", href: "/cakes?occasion=engagement" },
 ];
+
+// Close the open menu, because a link can stay on the same page.
+const closeMenu = (event: React.MouseEvent<HTMLElement>) =>
+  event.currentTarget.closest("details")?.removeAttribute("open");
+
 const links = [
-  { name: "Express", href: "#" },
+  { name: "Express", href: "/cakes?ready=1" },
   { name: "Desserts", href: "#" },
   { name: "Custom order", href: "/#custom-order" },
 ];
@@ -51,7 +56,7 @@ export default function Header() {
         <details className="dropdown">
           <summary>Cakes ▾</summary>
           <div className="panel">
-            {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
+            {occasions.map((item) => <Link key={item.name} href={item.href} onClick={closeMenu}>{item.name}</Link>)}
           </div>
         </details>
         {links.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
@@ -64,13 +69,9 @@ export default function Header() {
         <details className="mobile-menu">
           <summary aria-label="Menu">☰</summary>
           <nav className="panel" aria-label="Mobile">
-            {occasions.map((item) => <Link key={item.name} href={item.href}>{item.name}</Link>)}
+            {occasions.map((item) => <Link key={item.name} href={item.href} onClick={closeMenu}>{item.name}</Link>)}
             {links.map((item) => (
-              // Close the menu, because this link can stay on the same page.
-              <Link key={item.name} href={item.href}
-                onClick={(e) => e.currentTarget.closest("details")?.removeAttribute("open")}>
-                {item.name}
-              </Link>
+              <Link key={item.name} href={item.href} onClick={closeMenu}>{item.name}</Link>
             ))}
             {["Search", "Account"].map((item) => <a key={item} href="#">{item}</a>)}
           </nav>

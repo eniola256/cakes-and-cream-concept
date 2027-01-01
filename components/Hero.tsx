@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import birthday from "@/assets/birthday.webp";
 import wedding from "@/assets/wedding.webp";
@@ -31,7 +32,7 @@ export default function Hero() {
     <section className="hero">
       <div className="copy">
         <h1>Cake for every occasion.</h1>
-        <a href="#occasions" className="button">Order a cake</a>
+        <Link href="/cakes" className="button">Order a cake</Link>
       </div>
 
       {cakes.map((cake, i) => (

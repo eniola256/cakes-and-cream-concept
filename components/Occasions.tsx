@@ -1,6 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories } from "@/lib/categories";
+import birthday from "@/assets/tile-birthday.webp";
+import wedding from "@/assets/tile-wedding.webp";
+import engagement from "@/assets/tile-engagement.webp";
+import children from "@/assets/tile-children.webp";
+
+const occasions = [
+  { name: "Birthdays", query: "occasion=birthday", image: birthday },
+  { name: "Weddings", query: "occasion=wedding", image: wedding },
+  { name: "Engagements", query: "occasion=engagement", image: engagement },
+  { name: "Children", query: "for=kids", image: children },
+];
 
 export default function Occasions() {
   return (
@@ -11,12 +21,12 @@ export default function Occasions() {
         we&rsquo;ve got you covered.
       </h2>
       <ul className="tiles">
-        {categories.map((category) => (
-          <li key={category.slug}>
-            <Link href={`/cakes/${category.slug}`} className="tile">
+        {occasions.map((item) => (
+          <li key={item.name}>
+            <Link href={`/cakes?${item.query}`} className="tile">
               {/* alt is empty because the label below already names the link */}
-              <Image src={category.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
-              <span>{category.name}</span>
+              <Image src={item.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
+              <span>{item.name}</span>
             </Link>
           </li>
         ))}

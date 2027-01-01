@@ -1,32 +1,21 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { Suspense } from "react";
+import CakeBrowser from "@/components/CakeBrowser";
 import Header from "@/components/Header";
-import { categories } from "@/lib/categories";
 
-export const metadata: Metadata = { title: "All cakes: redesign concept" };
+export const metadata: Metadata = { title: "Pick your cake: redesign concept" };
 
-export default function AllCakesPage() {
+export default function CakesPage() {
   return (
     <div className="subpage">
       <Header />
       <main className="category">
-        <Link href="/" className="back">← Home</Link>
-        <h1>All cakes</h1>
-        {categories.map((category) => (
-          <section key={category.slug} className="group">
-            <h2><Link href={`/cakes/${category.slug}`}>{category.name} →</Link></h2>
-            <ul className="cakes">
-              {category.cakes.map((cake) => (
-                <li key={cake.name}>
-                  <Image src={cake.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" />
-                  <h3>{cake.name}</h3>
-                  <p>{cake.price === null ? "Price to be added" : `From ₦${cake.price.toLocaleString("en-NG")}`}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <h1>Pick your cake</h1>
+        <p className="sample">Sample cakes and prices, with AI images.</p>
+        {/* useSearchParams needs a Suspense boundary on a prerendered page */}
+        <Suspense fallback={<p className="sample">Loading cakes…</p>}>
+          <CakeBrowser />
+        </Suspense>
       </main>
     </div>
   );

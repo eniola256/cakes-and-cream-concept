@@ -12,18 +12,23 @@ Unofficial homepage redesign of [cakesandcream.ng](https://cakesandcream.ng/). N
 - Hero and occasion tiles: AI-generated (ChatGPT).
 - Popular cakes: sample photos of other bakers' work, for the concept only. Replace before publishing.
 - Logo: from a screen recording of cakesandcream.ng. It belongs to the business.
-- Category pages: placeholders, with no real prices yet.
+- `/cakes`: 24 invented sample cakes and prices with AI images (`lib/cakes.ts`).
 
 ## Still to do
 
-- Real cakes for the category pages (`lib/categories.ts`)
+- Replace the sample cakes in `lib/cakes.ts` with the real product list
 - Confirm the business WhatsApp number (`components/CustomOrder.tsx`)
 - Ordering and delivery steps, footer
-- Links for Order options, Search, Account, Cart, Express, Desserts
+- Links for Order options, Search, Account, Cart, Desserts
 
 ## Change log
 
 Newest first. Add an entry with every change.
+
+### 1 January 2027
+
+- `/cakes` is now "Pick your cake": six filters (kept in the address), a live count, removable chips, an empty state and an "Order this" WhatsApp button per cake.
+- "Order a cake", the occasion tiles, the Cakes menu and Express open this page. It replaces the `/cakes/[category]` pages.
 
 ### 30 December 2026
 

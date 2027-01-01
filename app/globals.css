@@ -183,7 +183,6 @@ select.control {
 }
 .toggle[aria-pressed="true"] { background: #1765b5; border-color: #1765b5; color: #fff; }
 .more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.badge { min-width: 22px; padding: 0 6px; border-radius: 11px; background: #1765b5; color: #fff; font-size: 12px; line-height: 22px; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 28px; }
 .chips p { font-size: 13px; color: #6b6560; }
 .chips button { min-height: 32px; padding: 0 12px; border-radius: 30px; font-size: 13px; background: #f4f3ef; border-color: transparent; }

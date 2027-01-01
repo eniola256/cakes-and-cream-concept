@@ -37,7 +37,6 @@ export default function CakeBrowser() {
   const primary = selects.slice(0, 2);
   const extras = selects.slice(2);
   const readyOnly = params.get("ready") === "1";
-  const hiddenCount = chosen.filter(({ filter }) => extras.includes(filter)).length;
 
   // The filter's name is the empty choice, so there is no separate label above.
   const renderSelect = (filter: (typeof filters)[number]) => {
@@ -65,8 +64,7 @@ export default function CakeBrowser() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7h9m4 0h3M4 17h3m4 0h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" />
             </svg>
-            {showMore ? "Fewer filters" : "More filters"}
-            {hiddenCount > 0 && <span className="badge" aria-label={`${hiddenCount} applied`}>{hiddenCount}</span>}
+            {showMore ? "Fewer filters" : `${extras.length} More filters`}
           </button>
         </div>
         <div className="bar" id="more-filters" hidden={!showMore}>

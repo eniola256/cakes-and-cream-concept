@@ -27,7 +27,7 @@ Newest first. Add an entry with every change.
 
 ### 1 January 2027
 
-- Filters: Occasion, Budget and a "Ready today" toggle stay in view; the other three sit under "More filters" with a count badge. Names moved inside the dropdowns; smaller controls and result count.
+- Filters: Occasion, Budget and a "Ready today" toggle stay in view; the other three sit under a "3 More filters" button. Names moved inside the dropdowns; smaller controls and result count.
 - Search: the icon expands into a search field. It searches cake names, occasion, kids/adults and finish on the Pick your cake page.
 - Header: Search, Account and Cart are now icons, shown on mobile too. Removed the "(0)" cart count until a cart exists.
 - `/cakes` is now "Pick your cake": six filters (kept in the address), a live count, removable chips, an empty state and an "Order this" WhatsApp button per cake.

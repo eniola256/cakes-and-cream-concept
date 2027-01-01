@@ -27,6 +27,7 @@ Newest first. Add an entry with every change.
 
 ### 1 January 2027
 
+- Header: Search, Account and Cart are now icons, shown on mobile too. Removed the "(0)" cart count until a cart exists.
 - `/cakes` is now "Pick your cake": six filters (kept in the address), a live count, removable chips, an empty state and an "Order this" WhatsApp button per cake.
 - "Order a cake", the occasion tiles, the Cakes menu and Express open this page. It replaces the `/cakes/[category]` pages.
 

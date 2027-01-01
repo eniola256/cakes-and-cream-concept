@@ -23,6 +23,22 @@ const links = [
   { name: "Custom order", href: "/#custom-order" },
 ];
 
+// Inline SVGs, so no icon library is needed.
+const actions = [
+  {
+    name: "Search",
+    icon: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  },
+  {
+    name: "Account",
+    icon: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" /></>,
+  },
+  {
+    name: "Cart",
+    icon: <><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></>,
+  },
+];
+
 // Links point to "#" until those pages exist.
 export default function Header() {
   const header = useRef<HTMLElement>(null);
@@ -63,9 +79,11 @@ export default function Header() {
       </nav>
 
       <div className="actions">
-        <a href="#" className="desktop-only">Search</a>
-        <a href="#" className="desktop-only">Account</a>
-        <a href="#">Cart (0)</a>
+        {actions.map((action) => (
+          <a key={action.name} href="#" className="icon-link" aria-label={action.name} title={action.name}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{action.icon}</svg>
+          </a>
+        ))}
         <details className="mobile-menu">
           <summary aria-label="Menu">☰</summary>
           <nav className="panel" aria-label="Mobile">
@@ -73,7 +91,6 @@ export default function Header() {
             {links.map((item) => (
               <Link key={item.name} href={item.href} onClick={closeMenu}>{item.name}</Link>
             ))}
-            {["Search", "Account"].map((item) => <a key={item} href="#">{item}</a>)}
           </nav>
         </details>
       </div>
